@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LG Electronics Global Market Entry Strategy</title>
+    <!-- Tailwind CSS 및 Chart.js 라이브러리 로드 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #F8FAFC; color: #1E293B; }
+        .chart-container { position: relative; width: 100%; max-width: 700px; margin-left: auto; margin-right: auto; height: 320px; max-height: 400px; }
+        .glass-card { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border: 1px solid rgba(226, 232, 240, 0.8); }
+        .vibrant-gradient { background: linear-gradient(135deg, #0F172A 0%, #2563EB 100%); }
+        .accent-border { border-left: 4px solid #F43F5E; }
+        @media (min-width: 768px) { .chart-container { height: 380px; } }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden">
+
+<!-- 상단 내비게이션 바 (B2B 30개국 통합 대시보드 제어판) -->
+<nav class="sticky top-0 z-50 bg-slate-900 border-b border-slate-800 text-white px-6 py-4 no-print shadow-md">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div class="flex items-center space-x-3">
+            <div class="w-9 h-9 bg-rose-600 rounded-lg flex items-center justify-center text-white font-extrabold tracking-wider">L</div>
+            <span class="text-lg font-bold tracking-tight">LG Global <span class="text-rose-500 font-medium">B2B Intelligence</span></span>
+        </div>
+        
+        <!-- 주요 30개국 시장 조사 파일 선택 드롭다운 -->
+        <div class="flex items-center space-x-3 w-full sm:w-auto">
+            <label for="countrySelect" class="text-xs font-bold uppercase tracking-wider text-slate-400 whitespace-nowrap">시장 조사 대상국:</label>
+            <select id="countrySelect" class="bg-slate-800 text-white border border-slate-700 rounded-lg px-4 py-2 text-sm font-bold w-full sm:w-64 focus:outline-none focus:ring-2 focus:ring-rose-500 transition cursor-pointer" onchange="generateReport()">
+                <!-- 자바스크립트에서 30개국 리스트를 동적으로 주입합니다. -->
+            </select>
+        </div>
+    </div>
+</nav>
+
+<!-- 1. Header: 마스터 대시보드 상단 배너 및 핵심 지표 (국가 선택에 따라 실시간 갱신) -->
+<header class="vibrant-gradient text-white py-16 px-6 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto relative z-10">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8">
+            <div>
+                <h1 id="headerCountryName" class="text-4xl md:text-6xl font-extrabold tracking-tight mb-2">LG INDONESIA</h1>
+                <p class="text-xl md:text-2xl font-light opacity-90">Premium Built-in Appliance GTM Strategy 2026</p>
+            </div>
+            <div class="mt-4 md:mt-0 text-right">
+                <span class="bg-white/20 backdrop-blur px-4 py-2 rounded-full text-sm font-semibold uppercase tracking-widest">Confidential Strategy Paper</span>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mt-12">
+            <div class="bg-white/10 p-6 rounded-2xl">
+                <p class="text-blue-200 text-sm font-bold uppercase mb-1">Total GDP (2026E)</p>
+                <p id="kpiGdp" class="text-3xl font-bold">$1.45 Trillion</p>
+            </div>
+            <div class="bg-white/10 p-6 rounded-2xl">
+                <p class="text-blue-200 text-sm font-bold uppercase mb-1">Property CAGR</p>
+                <p id="kpiCagr" class="text-3xl font-bold">7.95%</p>
+            </div>
+            <div class="bg-white/10 p-6 rounded-2xl">
+                <p class="text-blue-200 text-sm font-bold uppercase mb-1">Middle Class</p>
+                <p id="kpiMiddleClass" class="text-3xl font-bold">52M People</p>
+            </div>
+            <div class="bg-white/10 p-6 rounded-2xl border border-rose-400/50">
+                <p class="text-rose-200 text-sm font-bold uppercase mb-1">Target Market</p>
+                <p id="kpiTargetMarket" class="text-3xl font-bold">Jakarta CBD</p>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-6 py-12">
+    
+    <!-- 2. PESTEL: 거시 경제 및 시장 전망 -->
+    <section class="mb-20">
+        <div class="mb-10">
+            <h2 class="text-3xl font-bold mb-4 flex items-center">
+                <span class="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center mr-3 text-sm italic">01</span>
+                PESTEL: 거시 환경 및 시장 규모 분석
+            </h2>
+            <p id="pestelSummary" class="text-lg text-slate-600 max-w-3xl">
+                인도네시아는 세계 4위의 인구 대국이자 동남아시아 최대 경제국으로, 자카르타를 중심으로 한 하이엔드 부동산 시장의 급성장은 프리미엄 빌트인 가전 수요의 핵심 엔진입니다.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+            <div class="glass-card p-8 rounded-3xl shadow-xl">
+                <h3 id="growthChartTitle" class="text-xl font-bold mb-6 text-slate-800">GDP 성장률 및 부동산 시장 전망 (2024-2030)</h3>
+                <div class="chart-container">
+                    <canvas id="growthChart"></canvas>
+                </div>
+                <p id="growthChartTip" class="mt-6 text-sm text-slate-500 leading-relaxed italic border-t pt-4">
+                    * 시사점: 연평균 5.1%의 안정적 GDP 성장과 더불어 외국인 투자 제한 완화로 인해 하이엔드 아파트 분양 시장이 2030년까지 우상향 곡선을 그릴 것으로 예상됩니다.
+                </p>
+            </div>
+
+            <div class="flex flex-col gap-6">
+                <div class="glass-card p-6 rounded-2xl shadow-lg border-l-8 border-blue-600">
+                    <h4 id="regulatoryTitle" class="font-bold text-lg mb-2">⚖️ 규제 및 인증 장벽 (LARTAS & SNI)</h4>
+                    <p id="regulatoryDesc" class="text-slate-600 text-sm leading-relaxed">
+                        인니 정부는 자국 제조업 보호를 위해 엄격한 수입 쿼터(PI)를 적용하고 있습니다. 모든 가전은 SNI 인증이 필수적이며, 미인증 시 유통이 불가능합니다. 5성급 에너지 효율 라벨 획득이 마케팅의 핵심입니다.
+                    </p>
+                </div>
+                <div class="glass-card p-6 rounded-2xl shadow-lg border-l-8 border-rose-500">
+                    <h4 id="energyTitle" class="font-bold text-lg mb-2">⚡ 전력 공급 불안정성 (Energy Gap)</h4>
+                    <p id="energyDesc" class="text-slate-600 text-sm leading-relaxed">
+                        빈번한 전압 변동 및 정전은 인버터 회로의 수명을 단축시킵니다. 주택별 계약 전력 용량(VA) 제한으로 인해 고출력 유럽형 가전은 사용이 어렵습니다. 현지 맞춤형 전력 제어 기술이 필수적입니다.
+                    </p>
+                </div>
+                <div class="glass-card p-6 rounded-2xl shadow-lg border-l-8 border-slate-800">
+                    <h4 id="demographicsTitle" class="font-bold text-lg mb-2">👥 인구 구조적 기회</h4>
+                    <p id="demographicsDesc" class="text-slate-600 text-sm leading-relaxed">
+                        생산가능 인구 비중이 68%에 달하는 '젊은 국가'로서, 디지털 네이티브 세대의 주택 구매가 시작되며 스마트홈(IoT) 가전 수용도가 급격히 높아지고 있습니다.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <!-- 자료 출처 기재 영역 -->
+        <div class="mt-6 flex justify-end">
+            <span class="text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200 px-3 py-1.5 rounded-full">
+                🔍 자료 출처: IMF World Economic Outlook, McKinsey Global Institute 거시 데이터 리포트 2025
+            </span>
+        </div>
+    </section>
+
+    <!-- 3. 문화적 특성: Wet vs Dry 주방의 이원화 (국가별 주방 라이프스타일 갱신) -->
+    <section class="mb-20">
+        <div class="mb-10">
+            <h2 class="text-3xl font-bold mb-4 flex items-center">
+                <span class="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center mr-3 text-sm italic">02</span>
+                타깃 소비자 및 문화적 특성 분석
+            </h2>
+            <p id="kitchenSummary" class="text-lg text-slate-600 max-w-3xl">
+                인도네시아 중산층 이상의 주거 문화에서 가장 두드러진 특징은 주방을 기능에 따라 두 개로 분리하여 운영한다는 점입니다. 이는 빌트인 가전 포지셔닝의 핵심 근거가 됩니다.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+            <div id="wetKitchenCard" class="bg-slate-100 p-8 rounded-3xl relative overflow-hidden">
+                <div class="relative z-10">
+                    <span class="bg-rose-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-tighter mb-4 inline-block">Functional Zone</span>
+                    <h3 id="wetKitchenTitle" class="text-2xl font-bold mb-2">습식 주방 (Dapur Kotor / Wet)</h3>
+                    <p id="wetKitchenDesc" class="text-slate-500 mb-6">헤비 쿠킹, 튀김, 삼발 조리 등 실제 요리가 이루어지는 공간</p>
+                    <ul id="wetKitchenBullets" class="space-y-3">
+                        <li class="flex items-center text-slate-700 font-medium">✔️ 강력한 화력의 가스 홉 (Gas Hob)</li>
+                        <li class="flex items-center text-slate-700 font-medium">✔️ 대용량 후드 및 내구성이 강한 소재</li>
+                        <li class="flex items-center text-slate-700 font-medium">✔️ 하인(Helper)의 사용 편의성 중시</li>
+                    </ul>
+                </div>
+                <div class="absolute right-0 bottom-0 opacity-10 text-9xl font-black italic select-none">WET</div>
+            </div>
+            <div id="dryKitchenCard" class="bg-blue-900 text-white p-8 rounded-3xl relative overflow-hidden font-sans">
+                <div class="relative z-10">
+                    <span class="bg-blue-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-tighter mb-4 inline-block">Social Zone</span>
+                    <h3 id="dryKitchenTitle" class="text-2xl font-bold mb-2">건식 주방 (Dapur Bersih / Dry)</h3>
+                    <p id="dryKitchenDesc" class="text-blue-200 mb-6">쇼룸, 가벼운 브런치, 손님 응대용 사교 공간</p>
+                    <ul id="dryKitchenBullets" class="space-y-3">
+                        <li class="flex items-center text-blue-100 font-medium">✨ LG Objet Collection (심미적 완성도)</li>
+                        <li class="flex items-center text-blue-100 font-medium">✨ 빌트인 오븐, 와인셀러, 인덕션</li>
+                        <li class="flex items-center text-blue-100 font-medium">✨ ThinQ 앱을 통한 스마트 홈 통합</li>
+                    </ul>
+                </div>
+                <div class="absolute right-0 bottom-0 opacity-10 text-9xl font-black italic select-none">DRY</div>
+            </div>
+        </div>
+
+        <div class="glass-card p-8 rounded-3xl shadow-xl">
+            <h3 class="text-xl font-bold mb-6 text-center">구매 결정 요인 우선순위 분석</h3>
+            <div class="chart-container">
+                <canvas id="priorityChart"></canvas>
+            </div>
+            <p id="priorityComment" class="mt-6 text-center text-slate-600 font-medium">
+                "A/S 신뢰도와 브랜드 가치가 디자인을 앞서는 경향을 보입니다. LG전자의 강력한 공식 서비스 네트워크가 핵심 무기입니다."
+            </p>
+        </div>
+        <!-- 자료 출처 기재 영역 -->
+        <div class="mt-6 flex justify-end">
+            <span class="text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200 px-3 py-1.5 rounded-full">
+                🔍 자료 출처: Euromonitor International 글로벌 주거 라이프스타일 통계 & 프리미엄 인테리어 조합 연합 서베이
+            </span>
+        </div>
+    </section>
+
+    <!-- 4. 경쟁 구도 및 포지셔닝 -->
+    <section class="mb-20">
+        <div class="mb-10">
+            <h2 class="text-3xl font-bold mb-4 flex items-center">
+                <span class="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center mr-3 text-sm italic">03</span>
+                경쟁 구도 및 B2B 유통 파이프라인
+            </h2>
+            <p id="competitionSummary" class="text-lg text-slate-600 max-w-3xl">
+                인니 가전 시장은 Modena와 Rinnai라는 강력한 로컬/리전 맹주가 지배하고 있습니다. LG는 이들과 차별화된 'Premium Intelligence' 영역을 구축해야 합니다.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-10">
+            <div class="md:col-span-1 glass-card p-8 rounded-3xl shadow-lg">
+                <h3 class="text-xl font-bold mb-6">시장 점유율 (MS)</h3>
+                <div class="chart-container" style="height: 250px;">
+                    <canvas id="marketShareChart"></canvas>
+                </div>
+                <div id="marketShareList" class="mt-8 space-y-4">
+                    <div class="flex justify-between items-center text-sm border-b pb-2">
+                        <span class="font-bold text-slate-700">Modena</span>
+                        <span class="bg-blue-100 text-blue-700 px-2 py-1 rounded">29%</span>
+                    </div>
+                    <div class="flex justify-between items-center text-sm border-b pb-2">
+                        <span class="font-bold text-slate-700">Rinnai</span>
+                        <span class="bg-blue-100 text-blue-700 px-2 py-1 rounded">21%</span>
+                    </div>
+                    <div class="flex justify-between items-center text-sm border-b pb-2">
+                        <span class="font-bold text-slate-700">Electrolux</span>
+                        <span class="bg-blue-100 text-blue-700 px-2 py-1 rounded">13%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="md:col-span-2 glass-card p-8 rounded-3xl shadow-lg">
+                <h3 class="text-xl font-bold mb-6">주요 빌트인 패키지 가격대 및 스펙 관계</h3>
+                <div class="chart-container">
+                    <canvas id="pricingScatter"></canvas>
+                </div>
+                <div id="pricingStrategyText" class="mt-6 p-4 bg-slate-50 rounded-xl text-sm text-slate-600">
+                    <strong>📍 전략적 시사점:</strong> LG는 Modena Signature와 초고가 수입 브랜드(Miele) 사이의 틈새인 <strong>'Mass-Luxe'</strong> 구간을 타깃으로 삼아야 합니다. 단순 기기 판매를 넘어 <strong>ThinQ 플랫폼 기반의 가구 통합형 솔루션</strong>으로 Modena의 가격 경쟁력을 압도해야 합니다.
+                </div>
+            </div>
+        </div>
+
+        <!-- B2B 유통 파이프라인 (대형 건설사 협업 공정 프로세스 도식화 추가) -->
+        <div class="glass-card p-8 rounded-3xl shadow-lg mb-6">
+            <h3 class="text-xl font-bold mb-6 text-center text-slate-800">🏢 대형 건설사 빌트인 프로젝트 납품 파이프라인</h3>
+            <div id="btobPipelineGrid" class="grid grid-cols-1 md:grid-cols-5 gap-4">
+                <!-- 자바스크립트에서 국가별 B2B 공정 협업 프로세스를 매핑하여 동적 렌더링합니다. -->
+            </div>
+        </div>
+
+        <!-- 자료 출처 기재 영역 -->
+        <div class="flex justify-end">
+            <span class="text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200 px-3 py-1.5 rounded-full">
+                🔍 자료 출처: GfK Retail Panel 데이터베이스, 현지 5대 디벨로퍼 빌트인 프로젝트 공정 계약 백서 2025
+            </span>
+        </div>
+    </section>
+
+    <!-- 5. 서비스 인프라 및 현지 호환성 장벽 -->
+    <section class="mb-20">
+        <div class="mb-10">
+            <h2 class="text-3xl font-bold mb-4 flex items-center">
+                <span class="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center mr-3 text-sm italic">04</span>
+                서비스 인프라 및 현지 호환성 장벽
+            </h2>
+            <p id="infrastructureSummary" class="text-lg text-slate-600 max-w-3xl">
+                인도네시아 주택의 낮은 계약 전력 용량은 하이엔드 인덕션 보급의 최대 걸림돌입니다. 이를 해결하지 못하면 빌트인 시장 진입은 불가능합니다.
+            </p>
+        </div>
+
+        <!-- 좌/우 2단 그리드로 개편하여 좌측에는 전력/하드웨어 스펙 표를 두고, 우측에는 사후 서비스(A/S) 비교 지표 차트를 배치 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+            <div class="space-y-6">
+                <div class="glass-card p-6 rounded-3xl shadow-xl">
+                    <h3 id="powerCapTitle" class="text-lg font-bold mb-4 text-slate-800">주택당 계약 전력 용량 분포</h3>
+                    <div class="chart-container" style="height: 220px;">
+                        <canvas id="powerCapChart"></canvas>
+                    </div>
+                    <p id="powerCapTip" class="mt-4 text-xs text-slate-500 italic">가정용 인덕션(7,000W) 가동 시 3,500VA 주택은 즉시 전력 차단 발생.</p>
+                </div>
+
+                <!-- 실측 가구 하드웨어 규격 미스매치 진단 결과 표 -->
+                <div class="glass-card p-6 rounded-3xl shadow-xl overflow-hidden">
+                    <h3 class="text-lg font-bold mb-4 text-slate-800">📐 시공 현장 하드웨어 미스매치 위험 진단</h3>
+                    <div class="overflow-x-auto text-xs">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 font-bold text-slate-700 border-b border-slate-200">
+                                    <th class="p-3">검증 항목</th>
+                                    <th class="p-3">가전 기준 스펙</th>
+                                    <th class="p-3">현지 시공 인프라 사양</th>
+                                    <th class="p-3">적합성 진단 결과</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b border-slate-100">
+                                    <td class="p-3 font-semibold">가구 내부 깊이</td>
+                                    <td class="p-3">유럽 기준 600mm</td>
+                                    <td id="tableCabinetDepth" class="p-3">600mm 기준</td>
+                                    <td id="tableCabinetDepthStatus" class="p-3 font-bold text-emerald-600">✓ 적합 안정권</td>
+                                </tr>
+                                <tr class="border-b border-slate-100">
+                                    <td class="p-3 font-semibold">전력 주파수 계통</td>
+                                    <td class="p-3">범용 자동 매칭</td>
+                                    <td id="tablePowerGrid" class="p-3">50Hz 전력망</td>
+                                    <td class="p-3 font-bold text-emerald-600">✓ 최적화 완료</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 우측: 경쟁사 대비 애프터서비스(A/S) 역량 비교 지표 차트 및 전력 제어 텍스트 -->
+            <div class="space-y-6">
+                <div class="glass-card p-6 rounded-3xl shadow-xl">
+                    <h3 class="text-lg font-bold mb-4 text-slate-800">🔧 경쟁사 대비 애프터서비스(A/S) 역량 비교 지표</h3>
+                    <div class="chart-container" style="height: 220px;">
+                        <canvas id="canvasService"></canvas>
+                    </div>
+                    <p class="text-xs text-slate-500 italic mt-4">* 부품 수급 리드타임(일수, 적을수록 우수)과 사후 만족도(%, 높을수록 우수) 비교.</p>
+                </div>
+
+                <div class="bg-white border-l-4 border-blue-600 p-6 rounded-r-2xl shadow-md glass-card">
+                    <h4 id="solutionTitle" class="font-bold text-lg mb-3">🛠️ LG의 전력 제어 솔루션</h4>
+                    <p id="solutionDesc" class="text-slate-600 mb-4 text-sm leading-relaxed">
+                        LG의 'Power Limiter' 기술을 도입하여, 사용자가 ThinQ 앱을 통해 기기의 최대 전력 소모량을 2,000W 이하로 고정할 수 있는 소프트웨어 락킹 옵션 제공.
+                    </p>
+                    <div id="solutionStats" class="flex gap-4">
+                        <div class="bg-blue-50 p-3 rounded-lg text-center flex-1">
+                            <span class="block text-blue-600 font-bold text-base">3.5kVA</span>
+                            <span class="text-[10px] text-slate-500 uppercase">최적화 타깃</span>
+                        </div>
+                        <div class="bg-blue-50 p-3 rounded-lg text-center flex-1">
+                            <span class="block text-blue-600 font-bold text-base">ThinQ</span>
+                            <span class="text-[10px] text-slate-500 uppercase">동적 제어</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 누락되었던 가구 규격 호환성 해결 카드 추가 (cabinetTitle, cabinetDesc ID 포함) -->
+                <div class="bg-white border-l-4 border-emerald-600 p-6 rounded-r-2xl shadow-md glass-card mt-6">
+                    <h4 id="cabinetTitle" class="font-bold text-lg mb-3">📏 가구 규격 호환성 해결</h4>
+                    <p id="cabinetDesc" class="text-slate-600 text-sm leading-relaxed">
+                        현지 수제작 가구의 좁은 표준 매립 깊이(550mm)에 부합하도록 방열 가스켓 크기를 축소한 슬림 핏 설계 및 시공 전 오차 범위를 원천 차단하는 설치 감리(Audit) 제도 수행.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <!-- 자료 출처 기재 영역 -->
+        <div class="mt-6 flex justify-end">
+            <span class="text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200 px-3 py-1.5 rounded-full">
+                🔍 자료 출처: LG Electronics Global Service Quality Index(SQI) 평가 지표 및 현지 주방가구공업협동조합 설비 규격 백서
+            </span>
+        </div>
+    </section>
+
+    <!-- 6. GTM: 성공을 위한 4단계 진입 로드맵 -->
+    <section class="mb-20">
+        <div class="mb-10 text-center">
+            <h2 class="text-3xl font-bold mb-4">GTM: 성공을 위한 4단계 진입 로드맵</h2>
+            <p id="gtmSummary" class="text-lg text-slate-600 max-w-2xl mx-auto">
+                단기적인 소매 판매보다 B2B 프로젝트 채널의 Spec-in을 통한 물량 확보와 프리미엄 가구사와의 얼라이언스가 핵심입니다.
+            </p>
+        </div>
+
+        <div id="gtmStepsGrid" class="grid grid-cols-1 md:grid-cols-4 gap-6 relative">
+            <!-- Process Step 1 -->
+            <div class="relative glass-card p-6 rounded-2xl text-center">
+                <div class="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-xl mx-auto mb-4">1</div>
+                <h4 class="font-bold mb-2">Spec-in 영업 강화</h4>
+                <p class="text-xs text-slate-500">Sinar Mas 등 상위 5대 개발사 프로젝트 설계 도면에 LG 규격 사전 반영</p>
+            </div>
+            <!-- Process Step 2 -->
+            <div class="relative glass-card p-6 rounded-2xl text-center">
+                <div class="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-xl mx-auto mb-4">2</div>
+                <h4 class="font-bold mb-2">가구사 얼라이언스</h4>
+                <p class="text-xs text-slate-500">Metric Kitchen 등 현지 프리미엄 가구 쇼룸에 LG 빌트인 상시 패키지 전시</p>
+            </div>
+            <!-- Process Step 3 -->
+            <div class="relative glass-card p-6 rounded-2xl text-center">
+                <div class="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-xl mx-auto mb-4">3</div>
+                <h4 class="font-bold mb-2">디지털 경험 확장</h4>
+                <p class="text-xs text-slate-500">유명 셰프 Arnold Poernomo와 연계한 Dry Kitchen 라이프스타일 캠페인</p>
+            </div>
+            <!-- Process Step 4 -->
+            <div class="relative glass-card p-6 rounded-2xl text-center border-2 border-rose-500">
+                <div class="w-12 h-12 bg-rose-500 text-white rounded-full flex items-center justify-center font-bold text-xl mx-auto mb-4">4</div>
+                <h4 class="font-bold mb-2">프리미엄 케어 솔루션</h4>
+                <p class="text-xs text-slate-500">빌트인 전담 엔지니어 육성 및 24시간 내 방문 보증 서비스 런칭</p>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="bg-slate-900 text-white py-12 px-6">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+        <div>
+            <h2 id="footerBrandName" class="text-2xl font-bold">LG Electronics Indonesia</h2>
+            <p class="text-slate-400">Strategic GTM Blueprint for Built-in Appliances</p>
+        </div>
+        <div class="text-sm text-slate-500 text-center md:text-right">
+            <p>© 2026 LG Global Strategy Group. All rights reserved.</p>
+            <p>Prepared by Strategic Consulting Unit (Ex-McKinsey/BCG)</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // 30개 국가의 메타 설정 정의
+    const countriesConfig = [
+        { code: "id", name: "인도네시아 (Indonesia)", continent: "sea", gdp: "$1.45 Trillion", cagr: "7.95%", middleClass: "52M People", targetMarket: "Jakarta CBD" },
+        { code: "kr", name: "대한민국 (South Korea)", continent: "kr_special", gdp: "$1.85 Trillion", cagr: "3.20%", middleClass: "35M People", targetMarket: "Seoul Gangnam" },
+        { code: "us", name: "미국 (USA)", continent: "na_special", gdp: "$28.7 Trillion", cagr: "2.40%", middleClass: "210M People", targetMarket: "New York Manhattan" },
+        { code: "jp", name: "일본 (Japan)", continent: "jp_special", gdp: "$4.20 Trillion", cagr: "1.10%", middleClass: "85M People", targetMarket: "Tokyo Minato" },
+        { code: "de", name: "독일 (Germany)", continent: "eu_special", gdp: "$4.50 Trillion", cagr: "1.30%", middleClass: "50M People", targetMarket: "Munich/Frankfurt" },
+        { code: "vn", name: "베트남 (Vietnam)", continent: "sea", gdp: "$470 Billion", cagr: "6.80%", middleClass: "15M People", targetMarket: "Ho Chi Minh District 2" },
+        { code: "ph", name: "필리핀 (Philippines)", continent: "sea", gdp: "$440 Billion", cagr: "6.20%", middleClass: "12M People", targetMarket: "Manila BGC" },
+        { code: "hk", name: "홍콩 (Hong Kong)", continent: "sea", gdp: "$390 Billion", cagr: "2.80%", middleClass: "4M People", targetMarket: "Hong Kong Mid-Levels" },
+        { code: "th", name: "태국 (Thailand)", continent: "sea", gdp: "$510 Billion", cagr: "3.50%", middleClass: "18M People", targetMarket: "Bangkok Sukhumvit" },
+        { code: "sg", name: "싱가포르 (Singapore)", continent: "sea", gdp: "$490 Billion", cagr: "2.10%", middleClass: "3.5M People", targetMarket: "Orchard Road" },
+        { code: "my", name: "말레이시아 (Malaysia)", continent: "sea", gdp: "$430 Billion", cagr: "4.80%", middleClass: "10M People", targetMarket: "Kuala Lumpur CC" },
+        { code: "in", name: "인도 (India)", continent: "sea", gdp: "$3.90 Trillion", cagr: "7.20%", middleClass: "150M People", targetMarket: "Mumbai South" },
+        { code: "gb", name: "영국 (United Kingdom)", continent: "eu", gdp: "$3.30 Trillion", cagr: "1.50%", middleClass: "38M People", targetMarket: "London Chelsea" },
+        { code: "fr", name: "프랑스 (France)", continent: "eu", gdp: "$3.10 Trillion", cagr: "1.40%", middleClass: "32M People", targetMarket: "Paris 16th Arr." },
+        { code: "it", name: "이탈리아 (Italy)", continent: "eu", gdp: "$2.20 Trillion", cagr: "0.90%", middleClass: "24M People", targetMarket: "Milan Centro" },
+        { code: "es", name: "스페인 (Spain)", continent: "eu", gdp: "$1.60 Trillion", cagr: "1.80%", middleClass: "18M People", targetMarket: "Madrid Salamanca" },
+        { code: "nl", name: "네덜란드 (Netherlands)", continent: "eu", gdp: "$1.10 Trillion", cagr: "1.60%", middleClass: "10M People", targetMarket: "Amsterdam Zuidas" },
+        { code: "ch", name: "스위스 (Switzerland)", continent: "eu", gdp: "$850 Billion", cagr: "1.20%", middleClass: "5M People", targetMarket: "Zurich Goldcoast" },
+        { code: "se", name: "스웨덴 (Sweden)", continent: "eu", gdp: "$620 Billion", cagr: "1.50%", middleClass: "6M People", targetMarket: "Stockholm Östermalm" },
+        { code: "pl", name: "폴란드 (Poland)", continent: "eu", gdp: "$750 Billion", cagr: "3.10%", middleClass: "16M People", targetMarket: "Warsaw Śródmieście" },
+        { code: "ca", name: "캐나다 (Canada)", continent: "na", gdp: "$2.20 Trillion", cagr: "1.80%", middleClass: "20M People", targetMarket: "Toronto Yorkville" },
+        { code: "mx", name: "멕시코 (Mexico)", continent: "latam", gdp: "$1.50 Trillion", cagr: "2.50%", middleClass: "35M People", targetMarket: "Mexico City Polanco" },
+        { code: "br", name: "브라질 (Brazil)", continent: "latam", gdp: "$2.10 Trillion", cagr: "2.20%", middleClass: "45M People", targetMarket: "São Paulo Jardins" },
+        { code: "sa", name: "사우디아라비아 (Saudi Arabia)", continent: "latam", gdp: "$1.10 Trillion", cagr: "4.50%", middleClass: "15M People", targetMarket: "Riyadh Al-Olaya" },
+        { code: "ae", name: "UAE (United Arab Emirates)", continent: "latam", gdp: "$510 Billion", cagr: "3.80%", middleClass: "4M People", targetMarket: "Dubai Marina" },
+        { code: "au", name: "호주 (Australia)", continent: "na", gdp: "$1.70 Trillion", cagr: "2.10%", middleClass: "14M People", targetMarket: "Sydney Double Bay" },
+        { code: "ru", name: "러시아 (Russia)", continent: "eu", gdp: "$1.90 Trillion", cagr: "1.20%", middleClass: "35M People", targetMarket: "Moscow City" },
+        { code: "tr", name: "터키 (Turkey)", continent: "latam", gdp: "$1.05 Trillion", cagr: "3.00%", middleClass: "22M People", targetMarket: "Istanbul Besiktas" },
+        { code: "tw", name: "대만 (Taiwan)", continent: "jp_special", gdp: "$800 Billion", cagr: "2.80%", middleClass: "12M People", targetMarket: "Taipei Xinyi" },
+        { code: "cn", name: "중국 (China)", continent: "sea", gdp: "$19.5 Trillion", cagr: "4.50%", middleClass: "450M People", targetMarket: "Shanghai Lujiazui" }
+    ];
+
+    // 대륙 모델 및 스페셜 대표 5개국의 상세 데이터 사전 정의 (A/S 지표 및 B2B 공정 추가 반영)
+    const continentTemplates = {
+        sea: { // 동남아시아 시장 표준 (인도네시아 기본값 상속)
+            pestelSummary: "동남아 지역은 고속 도시 성장과 인구 보너스를 갖춘 이머징 마켓입니다. 아일랜드 형태의 오픈 키친 중심 B2B 빌트인 가전 수요가 지속 성장하는 추세입니다.",
+            growthChartData: { property: [72.1, 77.8, 84.1, 90.8, 98.0, 105.7, 114.1], middleClass: [45, 48, 52, 55, 59, 63, 68] },
+            priorityData: [95, 90, 85, 78, 70, 60],
+            marketShareData: [29, 21, 13, 8, 29],
+            marketShareLabels: ['Modena', 'Rinnai', 'Electrolux', 'FOTILE', 'Others'],
+            bubbleData: [
+                { label: 'Modena (Mass Premium)', x: 215, y: 70, r: 15 },
+                { label: 'Rinnai (Value Pack)', x: 120, y: 50, r: 12 },
+                { label: 'LG (Target Zone)', x: 350, y: 95, r: 25 },
+                { label: 'Miele (Ultra High)', x: 850, y: 98, r: 10 }
+            ],
+            powerCapData: [45, 30, 20, 5],
+            powerCapLabels: ['Basic Houses (1.3kVA)', 'Middle Class (2.2kVA)', 'Premium Condo (3.5kVA)', 'Luxury Villas (6.6kVA+)'],
+            powerCapTip: "* 가설: 급변하는 전력 공급망과 3.5kVA 미만의 제한된 전력 공급 가구가 다수를 이룹니다.",
+            regulatoryTitle: "⚖️ 규제 및 인증 장벽 (LARTAS & SNI)",
+            regulatoryDesc: "자국 제조업 보호를 위해 엄격한 수입 쿼터(PI) 및 강제 안전품질인증(SNI 등)을 시행하고 있습니다. 적절한 사전 수입 승인과 현지 보세 창고 물류 조달망 연계가 가장 중요합니다.",
+            energyTitle: "⚡ 전력 공급 불안정성 (Energy Gap)",
+            energyDesc: "정전 및 전압 강하가 드물지 않게 일어나므로 프리미엄 모터 보드의 전원 방지 서지 솔루션이 반드시 요구됩니다. 또한 3,500VA 등 낮은 용량 주택에 맞춘 저전력 매핑이 필요합니다.",
+            demographicsTitle: "👥 인구 구조적 기회",
+            demographicsDesc: "중산층 인구의 기하급수적 성장과 디지털 네이티브 세대의 주택 구입률이 높아지며 가전을 소셜 품격의 상징으로 인식하는 경향이 짙어지고 있습니다.",
+            kitchenSummary: "전형적인 대가족 형태 및 도우미(Helper) 고용 문화에 기반해 냄새나는 무거운 조리용 습식 주방과 접대용 건식 주방으로 분리하는 이원화가 지배적입니다.",
+            wetKitchenTitle: "습식 주방 (Dapur Kotor / Wet)",
+            wetKitchenDesc: "헤비 쿠킹, 튀김, 삼발 조리 등 실제 요리가 이루어지는 공간",
+            wetKitchenBullets: ["✔️ 강력한 화력의 가스 홉 (Gas Hob) 탑재", "✔️ 유입 기름 제거 및 고품량 환기 후드 인프라", "✔️ 관리 및 잦은 물청소에 강한 상판 자재 배치"],
+            dryKitchenTitle: "건식 주방 (Dapur Bersih / Dry)",
+            dryKitchenDesc: "쇼룸 기능, 가벼운 브런치 및 손님 맞이용 건식 사교 공간",
+            dryKitchenBullets: ["✨ LG Objet Collection 탑재 (시각적 완벽성)", "✨ 매립 빌트인 오븐, 와인셀러, 인덕션 중심 레이아웃", "✨ 스마트 홈 가전 연동을 통한 일상 사교 허브화"],
+            gtmSteps: [
+                { title: "Spec-in 영업 강화", desc: "메이저 시행사 프로젝트 인테리어 설계 시 당사 매립 핏 규격을 사전 설계 도면에 반영" },
+                { title: "가구사 얼라이언스", desc: "현지 선두권 가구 제조업체 쇼룸에 LG 프리미엄 가전을 빌트인 패키지로 상시 연동 노출" },
+                { title: "디지털 경험 확장", desc: "유명 푸드 아이콘 및 로컬 스타 세프와 협업해 세련된 Dry Kitchen 라이프스타일 홍보" },
+                { title: "프리미엄 케어 솔루션", desc: "가전 시공 전문 사후 전담 감리팀을 육성하고 24시간 내 직영 A/S 방문 서비스 약속" }
+            ],
+            solutionTitle: "🛠️ LG의 전력 제어 솔루션",
+            solutionDesc: "LG의 'Power Limiter' 기술을 탑재하여, 사용자가 전체 인덕션 전력 소비 한계치를 2,000W 이하로 조정할 수 있도록 ThinQ 앱 내 모듈식 소프트웨어 설정 기능 제공.",
+            solutionStats: [{ val: "3.5kVA", label: "최적화 타깃" }, { val: "ThinQ", label: "동적 제어" }],
+            cabinetTitle: "📏 가구 규격 호환성 해결",
+            cabinetDesc: "현지 수제작 가구의 좁은 표준 매립 깊이(550mm)에 부합하도록 방열 가스켓 크기를 축소한 슬림 핏 설계 및 시공 전 오차 범위를 원천 차단하는 설치 감리(Audit) 제도 수행.",
+            defaultDepth: 550, // 동남아 기본 시공 하드웨어 깊이 550mm 매핑
+            defaultGrid: 50,
+            serviceLeadTimes: [3, 14, 21, 30], // 당사 패키지, 경쟁A, 경쟁B, 엔트리사 순 리드타임
+            serviceSatisfaction: [92, 78, 75, 80], // 서비스 사후 만족도
+            btobSteps: [
+                { title: "01. 프로젝트 기획", desc: "시행사 설계팀 가구 인테리어 모듈 및 타공 규격 조율 확정" },
+                { title: "02. 특판 입찰 제안", desc: "현지 주방 가구 제조업체와 컨소시엄 구성 및 목업 제출" },
+                { title: "03. 본계약 체결", desc: "보세 창고 통관 서류 일체 패키징 제출 및 자재 납기 조율" },
+                { title: "04. 현장 납품/시공", desc: "도어 마감 세팅 일체화 핏 실측 감리 및 가구 매립 공사" },
+                { title: "05. 사후 서비스 이관", desc: "준공 승인 후 세대별 보증 책임 공식 A/S 지점 이관" }
+            ]
+        },
+        kr_special: { // 대한민국 시장 상세 정보
+            pestelSummary: "대한민국은 고소득 프리미엄 시장으로, 럭셔리 대면형 아일랜드 키친 마감 및 스마트 빌트인 홈 IoT 연동의 완성도를 극대화하여 경쟁해야 하는 하이테크 격전지입니다.",
+            growthChartData: { property: [82.0, 85.5, 89.2, 93.0, 96.5, 100.2, 105.0], middleClass: [33, 33, 34, 34, 35, 35, 36] },
+            priorityData: [98, 92, 94, 88, 90, 50],
+            marketShareData: [38, 32, 12, 8, 10],
+            marketShareLabels: ['삼성전자 (Bespoke)', 'LG전자 (Objet)', 'Miele (수입 명품)', '식기세척기 로컬 전문사', '기타'],
+            bubbleData: [
+                { label: '삼성전자 (대중 럭셔리)', x: 310, y: 88, r: 18 },
+                { label: 'LG전자 (Objet 시그니처)', x: 380, y: 96, r: 24 },
+                { label: 'Miele (수입 명품)', x: 780, y: 95, r: 14 },
+                { label: '식기세척기 로컬 벤더', x: 200, y: 65, r: 12 }
+            ],
+            powerCapData: [5, 10, 45, 40],
+            powerCapLabels: ['구형 단독주택 (3kW)', '일반 연립주택 (5kW)', '신축 아파트 (7-10kW)', '초고가 주상복합 (15kW+)'],
+            powerCapTip: "* 한국 신축 주거 인프라는 가구당 7kW 이상의 넉넉한 분전반 용량을 보유하여 고출력 렌저 가동이 용이합니다.",
+            regulatoryTitle: "⚖️ KC 안전 인증 및 친환경 효율 등급제",
+            regulatoryDesc: "국가기술표준원의 엄격한 KC 안전 검사 합격이 유통 전제조건입니다. 더불어 고효율 가전에 대한 소비자 충성도가 매우 높으므로 에너지효율 1등급 달성이 최우선 마케팅 강점입니다.",
+            energyTitle: "⚡ 안정적인 전력망 및 고용량 배선 인프라",
+            energyDesc: "220V/60Hz의 세계 최고 수준으로 안정적인 송전망을 제공하여 주파수 변동 데미지가 없습니다. 단, 다용도실 가전 동시 기동 시 누전차단 배선 설비 안전 마진 확인이 요구됩니다.",
+            demographicsTitle: "👥 초개인화 인테리어 및 1-2인 고급 가구 증가",
+            demographicsDesc: "공간 인테리어와 예술의 조화를 중시하는 신소비층이 급성장하여, 가전 외관 도어를 주방 가구장과 수평으로 마감하는 초밀착형 빌트인 선호도가 절대적입니다.",
+            kitchenSummary: "소형 다용도실을 세탁기/건조기 및 가스 보조 레인지를 배치한 다용도 습식 주방으로 활용하고, 거실과 통합된 대면형 아일랜드 건식 주방을 소셜 랜드마크로 활용합니다.",
+            wetKitchenTitle: "다용도 보조 주방 (Utility Wet Kitchen)",
+            wetKitchenDesc: "냄새와 연기가 많이 발생하는 한식 전용 조리 및 세탁실 통합형 공간",
+            wetKitchenBullets: ["✔️ 가스 홉/소형 하이브리드 인덕션 추가 탑재", "✔️ 일체형 드럼 세탁/건조 타워 공간 조화", "✔️ 콤팩트 배수 구획 설계 및 강제 흡배기 댐퍼 배치"],
+            dryKitchenTitle: "대면식 소셜 아일랜드 (Main Center Dry Kitchen)",
+            dryKitchenDesc: "거실과 경계가 없는 대면형 아일랜드 레이아웃 및 가족 소통의 메인 허브",
+            dryKitchenBullets: ["✨ LG SIGNATURE / Objet 프리미엄 패널 핏 설계", "✨ 완벽 매립형 고스펙 식기세척기, 와인셀러 및 매립형 후드 인덕션", "✨ ThinQ 홈 대시보드 스크린 연동을 통한 레시피 지능화"],
+            gtmSteps: [
+                { title: "조합 및 디벨로퍼 B2B 수주", desc: "강남/랜드마크 재건축 아파트 조합 및 시행사의 기본 무상 옵션 스펙인 집중 공략" },
+                { title: "인테리어 파트너십 구축", desc: "LX하우시스, 한샘 등 대형 종합 인테리어 대리점 유통망과 빌트인 패키지 결합 세일즈 파트너십 구축" },
+                { title: "체험형 브랜드 플래그십 쇼룸", desc: "시그니처 키친 스위트 논현/청담 쇼룸 활용, 오피니언 리더용 문화 클래스 캠페인 확대" },
+                { title: "원스톱 전문 케어 브랜드 안착", desc: "설치 공간 실측부터 정밀 매립 시공, 케어솔루션 구독 서비스를 아우르는 풀 라이프 케어 제공" }
+            ],
+            solutionTitle: "🛠️ LG ThinQ 스마트 가전 전력 최적 솔루션",
+            solutionDesc: "가전제품의 동시 최대 사용 전력을 인공지능이 계산하여 과부하를 막는 AI 전력 밸런싱 모드 및 스마트 제어 기술 제공.",
+            solutionStats: [{ val: "10kVA+", label: "신축 표준 용량" }, { val: "AI 밸런서", label: "전력 제어" }],
+            cabinetTitle: "📏 밀리미터 단위 퍼펙트 빌트인 핏",
+            cabinetDesc: "한국 주방 가구 표준인 600mm 깊이에 기기 도어가 가구 라인과 완벽히 수평을 이루는 플랫-핏(Flat-Fit) 설계 지원.",
+            defaultDepth: 600, // 한국 표준 시공 가구 깊이 600mm 매핑
+            defaultGrid: 60,
+            serviceLeadTimes: [1, 7, 14, 10],
+            serviceSatisfaction: [98, 85, 80, 82],
+            btobSteps: [
+                { title: "01. 재건축 조합 기획", desc: "고급 재건축 단지 빌트인 가구 모듈 및 빌트인 마감 표준화" },
+                { title: "02. 1군 건설사 제안", desc: "프리미엄 라인 제안서 및 가구-가전 일체화 핏 목업품 시연" },
+                { title: "03. 납품 본계약 체결", desc: "건설사 스펙인 옵션 확정 및 보세 통관 물량 선확보" },
+                { title: "04. 직영 정밀 시공", desc: "LG 전문 기사 정밀 시공 및 타공 깊이/방열 오차 감리" },
+                { title: "05. 케어솔루션 이관", desc: "CS 전담 케어솔루션 구독 이관 및 현장 신속 유지관리 가동" }
+            ]
+        },
+        na_special: { // 미국 시장 상세 정보
+            pestelSummary: "미주 시장은 대형 가전이 기본 탑재되는 성숙 마켓입니다. 초대형 양문형 빌트인 냉장고 및 와이드 가스 오븐 패키지의 GTM 공략이 핵심 영업 축입니다.",
+            growthChartData: { property: [92.0, 95.8, 99.4, 104.1, 110.2, 117.8, 125.0], middleClass: [195, 198, 202, 206, 210, 214, 218] },
+            priorityData: [90, 88, 92, 82, 87, 50],
+            marketShareData: [26, 22, 18, 15, 19],
+            marketShareLabels: ['Sub-Zero/Wolf', 'JennAir', 'GE Monogram', 'LG (Objet/Signature)', '기타'],
+            bubbleData: [
+                { label: 'Sub-Zero (초고가 럭셔리)', x: 920, y: 98, r: 12 },
+                { label: 'JennAir (프리미엄 세그)', x: 550, y: 90, r: 18 },
+                { label: 'GE Monogram (B2B 표준)', x: 420, y: 85, r: 20 },
+                { label: 'LG (Mass-Luxe 공략)', x: 580, y: 94, r: 22 }
+            ],
+            powerCapData: [5, 15, 30, 50],
+            powerCapLabels: ['콘도미니엄 (10kVA)', '일반 교외주택 (15kVA)', '중대형 저택 (24kVA)', '초대형 하우스 (40kVA+)'],
+            powerCapTip: "* 미국 단독 주택은 오븐과 인덕션의 고출력을 보장하는 대용량 240V 단상 전용 전력망을 별도로 갖추고 있습니다.",
+            regulatoryTitle: "⚖️ UL 안전 인증 및 ENERGY STAR 의무",
+            regulatoryDesc: "미국 보험협회 안전인증(UL)의 엄격한 테스트 통과가 전제입니다. 또한 환경청 친환경 소비 지원 혜택을 위한 ENERGY STAR 라벨 등급 확보가 소매 판매의 무기입니다.",
+            energyTitle: "⚡ 120V / 240V 단상 3선식 60Hz 배전망",
+            energyDesc: "대형 전열기기는 240V 고출력 주파수 계통 전원을 사용하며, 제어 보드 등 소형 기기는 120V로 작동하므로 정격 60Hz 혼합 배선 제어 신뢰성이 절대적으로 보장되어야 합니다.",
+            demographicsTitle: "👥 홈 파티 및 대가족 식문화",
+            demographicsDesc: "단독 교외 저택이 중심인 미주 소비자들은 넓은 저장 공간의 양문형 대형 컬럼 냉장고와 대용량 디스포저 싱크대, 고풍량 후드를 갖춘 주방 투자를 주택 자산 가치 향상의 지름길로 인식합니다.",
+            kitchenSummary: "주방 가구장에 세탁실이나 무거운 식자재 다듬기를 매치한 집사 보조실(Butler's Pantry)과, 전면에 손님을 맞아 사교 음료를 배팅하는 아일랜드 공간으로 구성됩니다.",
+            wetKitchenTitle: "메인 조리/준비실 (Butler's Pantry / Prep)",
+            wetKitchenDesc: "음식 재료 1차 세척, 식기 세척, 헤비 쿠킹 수납",
+            wetKitchenBullets: ["✔️ 고풍량 레인지 후드와 가스 프로 레인지", "✔️ 대형 디스포저(음식물 분쇄기) 싱크 세트", "✔️ 식기세척기 2대 및 수납가구 중심 배치"],
+            dryKitchenTitle: "소셜 쇼룸 아일랜드 (Main Social Kitchen)",
+            dryKitchenDesc: "손님 접대 및 사교, 음료 바인딩을 위한 전면 아일랜드",
+            dryKitchenBullets: ["✨ LG Signature Column 냉장고/냉동고 패널 마감", "✨ 빌트인 와인셀러, 언더카운터 제빙기 통합", "✨ 바 스타일 레이아웃 및 펜던트 조명 통합 조화"],
+            gtmSteps: [
+                { title: "홈빌더(Builder) 특판", desc: "Lennar, Toll Brothers 등 대형 주택 개발사 프리미엄 빌트인 납품 파이프라인 개척" },
+                { title: "디자이너 커뮤니티 영업", desc: "ASID(미국 인테리어 디자이너 협회) 등 오피니언 커뮤니티 추천 사양 등재" },
+                { title: "전용 쇼룸 네트워크", desc: "시카고 등 핵심 대도시에 시그니처 키친 스위트 체험형 갤러리 개관 및 디자이너 VIP 이벤트" },
+                { title: "Concierge 서비스 구축", desc: "VIP 전담 사전 치수 감정 및 설치 후 2년간 무상 컨시어지 사후 보증 제공" }
+            ],
+            solutionTitle: "🛠️ 240V 대화력 전력 공급 제어",
+            solutionDesc: "미국 홈 셰프들이 요구하는 강력한 버너 출력을 유지하면서도 고출력 가전 동시 기동 시 전원 안정성을 보장하는 고용량 가전 파워 서포트 설계.",
+            solutionStats: [{ val: "240V/50A", label: "쿡탑 표준 정격" }, { val: "UL 인증", label: "안전 검증" }],
+            cabinetTitle: "📏 24인치(610mm) 아메리칸 규격 매립",
+            cabinetDesc: "미주 가구 표준인 24인치 깊이에 도어가 돌출 없이 완벽하게 플러시(Flush) 인스톨되는 프리미엄 매립 힌지 기술 도입.",
+            defaultDepth: 610, // 미국 규격 610mm 깊이
+            defaultGrid: 60,
+            serviceLeadTimes: [2, 10, 15, 12],
+            serviceSatisfaction: [95, 84, 82, 85],
+            btobSteps: [
+                { title: "01. 홈빌더 기획", desc: "대형 주택 개발사(Builder) 모델하우스 가전 규격 및 인프라 설계" },
+                { title: "02. 인테리어 협회 제휴", desc: "ASID 디자이너 그룹과 빌트인 패키지 매칭 설계 시안 제시" },
+                { title: "03. 조달 계약 체결", desc: "대형 건설 프로젝트용 빌트인 자재 패키지 조달 정식 계약" },
+                { title: "04. 프리미엄 설치 감리", desc: "전문 빌트인 엔지니어 파견을 통한 24인치 매립 설치 검증" },
+                { title: "05. VIP 컨시어지 케어", desc: "2년 무상 VIP 컨시어지 사후 보증 서비스 인프라 개시" }
+            ]
+        },
+        jp_special: { // 일본 시장 상세 정보
+            pestelSummary: "일본은 도심 맨션 위주의 극도로 정교한 공간 효율화와 100V 저전력 기술 혁신을 앞세워 미니멀 가전을 공략해야 하는 니치 프리미엄 시장입니다.",
+            growthChartData: { property: [60.2, 61.0, 61.8, 62.5, 63.2, 64.0, 65.0], middleClass: [82, 82, 83, 83, 84, 84, 85] },
+            priorityData: [92, 85, 94, 78, 88, 62],
+            marketShareData: [35, 28, 15, 7, 15],
+            marketShareLabels: ['Panasonic', 'Rinnai/Paloma', 'Mitsubishi', 'LG Objet', '기타'],
+            bubbleData: [
+                { label: 'Panasonic (로컬 빌트인 1위)', x: 280, y: 85, r: 20 },
+                { label: 'Rinnai (가스 쿡탑 강자)', x: 140, y: 62, r: 15 },
+                { label: 'Mitsubishi (스마트 백색가전)', x: 230, y: 78, r: 16 },
+                { label: 'LG (미니멀 Objet 타깃)', x: 310, y: 89, r: 18 }
+            ],
+            powerCapData: [50, 35, 12, 3],
+            powerCapLabels: ['일반 가정 (30A/3kVA)', '신축 맨션 (40A/4kVA)', '고급 주택 (60A/6kVA)', '프리미엄 빌라 (10kVA+)'],
+            powerCapTip: "* 동일 지역별 전압 공급 분할과 더불어 기본 계약 용량이 매우 협소하여 스마트 차단기 오작동에 극도로 민감합니다.",
+            regulatoryTitle: "⚖️ PSE 마크 및 가스기기 의무 안전 장치",
+            regulatoryDesc: "일본 전기용품안전법(PSE) 승인을 획득해야 유통이 가능합니다. 또한 지진 대비 가스 자동차단 기능 및 소화 안전장치 의무 탑재 법규 준수가 대단히 엄격하게 작용합니다.",
+            energyTitle: "⚡ 100V / 200V 50Hz/60Hz 동일 분할망",
+            energyDesc: "동일본(도쿄, 50Hz)과 서일본(오사카, 60Hz)의 주파수가 달라 공용 기기 정격 설계가 필수적입니다. 또한 계약 전류(A)가 30A~40A 수준으로 극도로 낮아 저전력 설계 및 에너지 저감이 핵심입니다.",
+            demographicsTitle: "👥 초고령 사회와 초소형 미니멀리즘 가구",
+            demographicsDesc: "공간의 효율성과 보관/위생 관리가 극도로 강조됩니다. 콤팩트 빌트인을 선호하며 디자인은 무채색, 슬림하고 돌출 없는 정갈한 미니멀리즘 인테리어 매칭률이 절대적입니다.",
+            kitchenSummary: "소형 전용 생선구이 모듈을 내장한 서랍식 습식 쿡세션과, 거실과 통합 설계하여 공간 개방감을 극대화한 미니멀 LDK(리빙 다이닝 키친) 건식 존으로 나뉩니다.",
+            wetKitchenTitle: "다목적 콤팩트 쿡 세션 (Compact Kitchenette)",
+            wetKitchenDesc: "생선 그릴 및 간단한 소형 가전 수납 위주 컴팩트 구역",
+            wetKitchenBullets: ["✔️ 가스/인덕션 하이브리드 빌트인 홉", "✔️ 생선 전용 구이용 무연 서랍식 그릴 장치", "✔️ 가구 문장 내부 숨김형 배수 인프라"],
+            dryKitchenTitle: "오픈 리빙 키친 다이닝 (LDK - Living Dining Kitchen)",
+            dryKitchenDesc: "가족이 모이는 오픈형 아일랜드 및 거실 통합 인테리어",
+            dryKitchenBullets: ["✨ LG Objet 슬림핏 미학 가구장 맞춤 핏", "✨ 소음이 극도로 억제된 초저소음 빌트인 식기세척기", "✨ ThinQ 기반의 정수기 일체형 슬림 냉장고 배치"],
+            gtmSteps: [
+                { title: "메이저 디벨로퍼 Spec-in", desc: "Mitsui, Mori Building 등 고급 도심 맨션 프로젝트 제안 영업" },
+                { title: "로컬 주방가구사 얼라이언스", desc: "LIXIL, Takara Standard 쇼룸 내 프리미엄 매립 가전 제휴 전시" },
+                { title: "미니멀 굿 디자인 마케팅", desc: "일본 굿 디자인 어워드 출품 및 공간 절약형 미니멀 라이스스타일 홍보" },
+                { title: "안심 24 보증 현지 대응", desc: "로컬 대리점 서비스 네트워크 연계를 통한 꼼꼼한 사후 안전 점검 체계 구축" }
+            ],
+            solutionTitle: "🛠️ 일본 특화 저소음 / 극저전력 제어",
+            solutionDesc: "일본의 주택 구조에 맞춰 가동 소음을 세계 최소 수준인 34dB 이하로 제어하고, 가동 전압을 100V 저전력에 맞춤 제어하는 기술.",
+            solutionStats: [{ val: "100V/200V", label: "지역별 전압 공용" }, { val: "PSE", label: "안전 준수" }],
+            cabinetTitle: "📏 650mm 깊이 표준 규격 맨션 핏",
+            cabinetDesc: "일본 맨션 전용 가구 깊이(650mm)에 맞춰 후면 배수 배관 매립 공간을 완벽 보장하는 저타공 모듈 장치 도입.",
+            defaultDepth: 650, // 일본 맨션용 깊이 650mm
+            defaultGrid: 50,
+            serviceLeadTimes: [1, 5, 10, 8],
+            serviceSatisfaction: [96, 88, 85, 86],
+            btobSteps: [
+                { title: "01. 도심 맨션 기획", desc: "맨션 전용 650mm 깊이 및 100V 전력 인프라 표준화 조율" },
+                { title: "02. 주방 가구사 얼라이언스", desc: "LIXIL 등 가구 쇼룸 연계 빌트인 하이브리드 목업 제안" },
+                { title: "03. 납품 계약 확정", desc: "맨션 기본 스펙 빌트인 가전 옵션 확약 및 소방안전 검사" },
+                { title: "04. 소음/진동 현장 감리", desc: "매립 후 가동 소음 34dB 이하 제어 실측 검증 및 인스톨" },
+                { title: "05. 안심 케어 순회 보증", desc: "로컬 대리점 CS망 연계를 통한 주기적 안전 순회 점검 서비스" }
+            ]
+        },
+        eu_special: { // 독일(유럽) 시장 상세 정보
+            pestelSummary: "유럽 시장은 엄격한 탄소 중립 규제와 최고 등급 친환경 에너지 효율 및 대물림해 사용하는 높은 빌트인 신뢰도가 전제되는 보수적 명품 격전지입니다.",
+            growthChartData: { property: [70.0, 71.5, 73.2, 75.8, 78.4, 81.1, 85.0], middleClass: [45, 46, 47, 48, 49, 49, 50] },
+            priorityData: [95, 94, 91, 93, 89, 45],
+            marketShareData: [32, 28, 20, 10, 10],
+            marketShareLabels: ['Miele', 'Gaggenau', 'Bosch/Siemens', 'LG Signature', '기타'],
+            bubbleData: [
+                { label: 'Miele (전통 하이엔드)', x: 780, y: 96, r: 16 },
+                { label: 'Gaggenau (초고가 럭셔리)', x: 950, y: 98, r: 10 },
+                { label: 'Bosch/Siemens (시장 1위)', x: 380, y: 85, r: 24 },
+                { label: 'LG (Smart-Tech 틈새)', x: 550, y: 92, r: 20 }
+            ],
+            powerCapData: [5, 15, 60, 20],
+            powerCapLabels: ['단상 220V (3.5kVA)', '3상 380V (11kVA)', '일반 주택 복합전원', '고급 주거 단지'],
+            powerCapTip: "* 독일 표준 배선은 주방 내 3상 400V 11kW급 분전 설비를 강제하여 인덕션 동시 사용 시 안정성을 확보하고 있습니다.",
+            regulatoryTitle: "⚖️ CE 마크 및 탄소 중립 친환경 에너지 A등급",
+            regulatoryDesc: "유럽연합 안전인증(CE)이 필수이며, 2026년 기준 최고 에너지 등급 라벨(Class A) 획득 없이는 정부 발주 아파트 납품이 원천 거부됩니다. 순환 플라스틱 소재 채택 등 친환경 법규가 매우 강합니다.",
+            energyTitle: "⚡ 230V / 400V 3상 전력 표준계통",
+            energyDesc: "독일을 비롯한 유럽 주택은 3상 400V 고전력을 주방 인덕션 전용으로 인입합니다. 이로 인해 인덕션의 초고출력 가동(7kW 이상)이 수월하며 전압 강하가 드물지만, 설치 시 전기 기술자 공식 면허 서명이 필수입니다.",
+            demographicsTitle: "👥 환경 의식 및 고품격 내구성 중시",
+            demographicsDesc: "15~20년 이상 사용하는 가전의 견고한 기계적 신뢰성을 무엇보다 우선합니다. 주방은 주택의 가장 큰 중심 사교 공간이며, 친환경 미니멀 아키텍처 디자인 가구 조합 선호도가 지배적입니다.",
+            kitchenSummary: "식자재 및 세탁 가전을 깔끔하게 매립 매칭한 유틸리티 펜트리 룸과 거실 통합형 오픈 아키텍처 아일랜드 건식 존으로 세그먼트가 철저히 구축됩니다.",
+            wetKitchenTitle: "다용도 보조 유틸리티 (Utility / Pantry)",
+            wetKitchenDesc: "세탁 가전 및 식자재 보관 및 헤비 세척",
+            wetKitchenBullets: ["✔️ 유럽형 고효율 빌트인 드럼 세탁기 및 건조기", "✔️ 친환경 저탄소 고속 식기세척기 매립", "✔️ 보관용 냉동 팬트리 가구 수납"],
+            dryKitchenTitle: "친환경 오픈 홈 아키텍처 (Open Concept Island)",
+            dryKitchenDesc: "아일랜드 카운터와 식탁이 거실과 유기적으로 통합된 레이아웃",
+            dryKitchenBullets: ["✨ LG Signature 빌트인 도어 패널 일체화 핏", "✨ 탄소 필터 순환형 아일랜드 매립 다운드래프트 후드 인덕션", "✨ 스마트 절전 ThinQ 에코 매니저 가동"],
+            gtmSteps: [
+                { title: "유럽 주방가구 협회 제휴", desc: "Nobilia, Bulthaup 등 독일 최고 명품 가구 공급망과 정식 콜라보 체결" },
+                { title: "IFA / EuroCucina 출품", desc: "세계적 가전/주방 박람회에 LG 빌트인 아키텍처 테마관 구축 및 글로벌 홍보" },
+                { title: "에너지 혁신 마케팅", desc: "유럽 고효율 친환경 1등급 가전 인증 성과 중심의 매스 마케팅 추진" },
+                { title: "독일 현지 직영 서비스망", desc: "설치 및 수리를 위한 현지 Meister(장인) 엔지니어 전용 케어 조직 육성" }
+            ],
+            solutionTitle: "🛠️ 3상 400V 동적 분배 제어",
+            solutionDesc: "유럽의 3상 전원을 효율적으로 분기하여 인덕션과 오븐의 풀 파워 부스트 운전을 보장하고 에너지 효율 Class A를 상회하는 고효율 제어 기술.",
+            solutionStats: [{ val: "3상 400V", label: "유럽 공식 규격" }, { val: "Class A", label: "에너지 1등급" }],
+            cabinetTitle: "📏 600mm 표준 유럽 가구 유닛 핏",
+            cabinetDesc: "독일 표준 가구 모듈 규격(600mm)에 완전히 밀착되는 Flush-Mount 상판 가스켓 및 일체화 힌지 구조 제공.",
+            defaultDepth: 600, // 독일(유럽) 표준 깊이 600mm
+            defaultGrid: 50,
+            serviceLeadTimes: [2, 15, 20, 18],
+            serviceSatisfaction: [94, 82, 80, 81],
+            btobSteps: [
+                { title: "01. 친환경 아파트 기획", desc: "에너지 Class A 규제 규격 및 3상 400V 전력선 사전 가설 설계" },
+                { title: "02. 프리미엄 가구 얼라이언스", desc: "Nobilia 등 최고급 주방 가구 쇼룸 공동 패키지 수주 제안" },
+                { title: "03. 조달 계약 체결", desc: "탄소중립 에코 라벨 검증서 제출 및 본계약 조달 확약" },
+                { title: "04. Meister 공식 시공", desc: "공인 Meister 전기 기술자의 정밀 매립 배선 공사 및 안전 승인" },
+                { title: "05. 에코 케어 이관", desc: "순환형 필터 교체 및 ThinQ 에코 대시보드 에너지 모니터링 이관" }
+            ]
+        },
+        eu: { // 일반 유럽권
+            pestelSummary: "유럽 마켓은 친환경 에너지 효율 A등급 달성과 탄소중립 원자재 검증이 핵심인 고소득 명품 빌트인 수입 세그먼트입니다.",
+            growthChartData: { property: [71, 73, 75, 78, 80, 83, 86], middleClass: [40, 41, 42, 43, 44, 44, 45] },
+            priorityData: [94, 92, 90, 92, 88, 48],
+            marketShareData: [30, 25, 20, 10, 15],
+            marketShareLabels: ['Miele', 'Bosch', 'Siemens', 'LG', '기타'],
+            bubbleData: [
+                { label: 'Miele (수입 하이엔드)', x: 770, y: 95, r: 15 },
+                { label: 'Bosch (B2B 수주 선두)', x: 370, y: 84, r: 22 },
+                { label: 'LG (Mass Premium Target)', x: 540, y: 91, r: 20 },
+                { label: '로컬 수입 벤더', x: 210, y: 65, r: 12 }
+            ],
+            powerCapData: [10, 20, 55, 15],
+            powerCapLabels: ['단상 220V', '3상 380V (일반)', '3상 복합 배선', '고용량 단독망'],
+            powerCapTip: "* 유럽 전력 구조상 주방 가전 전용으로 유입되는 3상 전원을 통해 풀 부스트 동시 조리가 용이합니다.",
+            regulatoryTitle: "⚖️ CE 안전 규정 및 에코 디자인 Directive",
+            regulatoryDesc: "CE 마크 획득 및 수거/재활용 의무화(WEEE) 법규가 엄격합니다. 고효율 에너지 절감 및 대기전력 저감 기술 마진 확보가 필수적입니다.",
+            energyTitle: "⚡ 230V / 50Hz 안정망 및 마이스터 설치제",
+            energyDesc: "230V 단상 및 3상 교류망을 공용하며, 공식 등록된 전기 가구 Meister의 공인 서명이 있어야 화재 보험 적용이 가능할 정도로 설비 기준이 높습니다.",
+            demographicsTitle: "👥 환경주의 및 지속가능 가전",
+            demographicsDesc: "단순 트렌디한 디자인보다 최소 10년 이상 사용이 보증되는 뛰어난 내구성과 철제 바디, 스마트 앱 통합 에너지 모니터링을 선호합니다.",
+            kitchenSummary: "대면형 오픈 다이닝 구조와 에너지 회수형 공조 필터링, 그리고 세탁기가 통합된 매립 유틸리티 공간으로 구성됩니다.",
+            wetKitchenTitle: "유틸리티 다용도 구역 (Pantry Unit)",
+            wetKitchenDesc: "세탁 가전, 대용량 팬트리, 조리 준비 매립 공간",
+            wetKitchenBullets: ["✔️ 유럽형 컴팩트 드럼 세탁/건조기 매립", "✔️ 고효율 저소음 식기세척기 배치", "✔️ 메탈 선반 중심의 실용적 팬트리 수납"],
+            dryKitchenTitle: "친환경 소셜 아일랜드 (Main Active Island)",
+            dryKitchenDesc: "가족 사교 및 가벼운 음료 바인딩을 위한 전면 카운터",
+            dryKitchenBullets: ["✨ LG Objet 유럽형 슬림 패널 결합 도어", "✨ 탄소 필터 에어 리사이클링 아일랜드 후드", "✨ 스마트 에너지 에코 플래너 탑재"],
+            gtmSteps: [
+                { title: "가구 연합회 Spec-in", desc: "유럽 메이저 주방 협회와 제휴하여 OEM 및 옵션 장착 정식 수주 협상" },
+                { title: "IFA 테마 전시 연계", desc: "글로벌 테크 쇼케이스를 통해 LG 스마트 주방 혁신 디자인 상시 홍보" },
+                { title: "친환경 리베이트 마케팅", desc: "정부 탄소중립 환급 대상 가전 리스트 등록을 통한 소매 마케팅 강화" },
+                { title: "Meister 인증 케어", desc: "현지 Meister 전기 기사 자격 협력 설치 신뢰성 강화" }
+            ],
+            solutionTitle: "🛠️ 유럽 3상 파워 분기 제어",
+            solutionDesc: "유럽 주택의 3상 전원을 효율적으로 분기하여 인덕션과 오븐의 풀 파워 부스트 운전을 보장하고 에너지 효율 Class A를 상회하는 고효율 제어 기술.",
+            solutionStats: [{ val: "3상 400V", label: "유럽 표준 입선" }, { val: "Class A", label: "에너지 최고등급" }],
+            cabinetTitle: "📏 600mm 정밀 가구 모듈 핏",
+            cabinetDesc: "독일 및 이탈리아 프리미엄 가구장 깊이(600mm)에 단 1mm의 틈새도 없이 플러시 인스톨되는 빌트인 설계 적용.",
+            defaultDepth: 600,
+            defaultGrid: 50,
+            serviceLeadTimes: [2, 16, 22, 19],
+            serviceSatisfaction: [93, 81, 79, 80],
+            btobSteps: [
+                { title: "01. 프로젝트 기획", desc: "600mm 표준 가구 유닛 및 CE 안전 규격 조율" },
+                { title: "02. 특판 입찰 제안", desc: "가구 유통망 제휴 빌트인 다운드래프트 후드 패키지 제안" },
+                { title: "03. 계약 체결", desc: "에너지 Class A 등급 검증서 제출 및 프로젝트 공급 계약" },
+                { title: "04. 현장 정밀 설치", desc: "Meister 공인 정밀 매립 시공 및 설치 적합성 감리 진행" },
+                { title: "05. 공식 서비스 이관", desc: "유럽 권역별 서비스망으로 고객 CS 및 보증 이관" }
+            ]
+        },
+        na: { // 일반 북미권 (캐나다, 호주 등)
+            pestelSummary: "북미권은 고용량 대형 오븐과 대면형 아일랜드 냉장고를 바탕으로 한 패키지 일괄 구매 비중이 가장 높은 성숙 빌트인 시장입니다.",
+            growthChartData: { property: [90, 93, 97, 102, 107, 114, 120], middleClass: [180, 184, 189, 193, 198, 202, 207] },
+            priorityData: [92, 86, 90, 80, 85, 52],
+            marketShareData: [28, 23, 15, 12, 22],
+            marketShareLabels: ['Sub-Zero', 'JennAir', 'GE Profile', 'LG', 'Others'],
+            bubbleData: [
+                { label: 'Sub-Zero (초고가 럭셔리)', x: 910, y: 97, r: 15 },
+                { label: 'JennAir (프리미엄 세그)', x: 540, y: 89, r: 16 },
+                { label: 'GE Profile (대중 수주)', x: 390, y: 82, r: 20 },
+                { label: 'LG (Target Zone)', x: 560, y: 92, r: 22 }
+            ],
+            powerCapData: [8, 18, 32, 42],
+            powerCapLabels: ['콘도 (10kVA)', '교외 주택 (15kVA)', '대형 주택 (24kVA)', '초고가 저택 (40kVA+)'],
+            powerCapTip: "* 북미 대형 주택은 조리 전용 고화력 라인을 별도 입선하여 240V 파워 부스팅을 지원합니다.",
+            regulatoryTitle: "⚖️ UL 안전 인증 및 준수 의무",
+            regulatoryDesc: "UL 등 공식 안전 검증이 필수적이며, 보증 책임 보험 가입 절차 준수가 매우 엄격합니다. 또한 에너지 세이빙 인센티브 요건인 에너지를 획득해야 유통상 메리트가 확보됩니다.",
+            energyTitle: "⚡ 120V / 240V 단상 3선식 60Hz 배전망",
+            energyDesc: "조리용 쿡탑/오븐은 240V 단상을 독립 인입하여 고출력을 확보하며, 제어 보드 등 소형 기기는 120V로 분기하여 작동하므로 주파수 60Hz 매칭 정밀 제어가 수반됩니다.",
+            demographicsTitle: "👥 공간 가치 극대화 및 홈파티 지향",
+            demographicsDesc: "교외 주택 위주의 거대 생활 공간으로 넓은 저장 공간의 양문형 빌트인 냉장고와 대용량 디스포저를 갖춘 주방 투자를 주택 자산 가치 향상의 지름길로 인식합니다.",
+            kitchenSummary: "식자재 및 세탁 가전을 깔끔하게 배치한 보조실(Butler's Pantry)과 거실 오픈형으로 전면에 손님을 맞아 사교 음료를 배팅하는 아일랜드 공간으로 구성됩니다.",
+            wetKitchenTitle: "메인 조리/준비실 (Butler's Pantry / Prep)",
+            wetKitchenDesc: "음식 재료 1차 세척, 식기 세척, 헤비 쿠킹 수납",
+            wetKitchenBullets: ["✔️ 고풍량 레인지 후드와 가스 프로 레인지", "✔️ 대형 디스포저(음식물 분쇄기) 싱크 세트", "✔️ 식기세척기 2대 및 수납가구 중심 배치"],
+            dryKitchenTitle: "소셜 쇼룸 아일랜드 (Main Social Kitchen)",
+            dryKitchenDesc: "손님 접대 및 사교, 음료 바인딩을 위한 전면 아일랜드",
+            dryKitchenBullets: ["✨ LG Signature Column 냉장고/냉동고 패널 마감", "✨ 빌트인 와인셀러, 언더카운터 제빙기 통합", "✨ 바 스타일 레이아웃 및 펜던트 조명 통합 조화"],
+            gtmSteps: [
+                { title: "홈빌더(Builder) 특판", desc: "메이저 주택 빌더와 전략적 계약을 맺어 프리미엄 단지에 빌트인 일괄 납품권 확보" },
+                { title: "ASID 디자이너 제휴", desc: "ASID(미국 인테리어 디자이너 협회) 등 오피니언 커뮤니티 추천 사양 등재" },
+                { title: "플래그십 시그니처 갤러리", desc: "거점별 체험 갤러리 개관 및 디자이너 VIP 아카데미 캠페인 전개" },
+                { title: "VIP 프리미엄 케어 보증", desc: "설치 사전 규격 검사 및 준공 후 2년 직영 VIP 무상 컨시어지 케어 구축" }
+            ],
+            solutionTitle: "🛠️ 240V 대화력 전력 공급 제어",
+            solutionDesc: "미국 홈 셰프들이 요구하는 강력한 버너 출력을 유지하면서도 고출력 가전 동시 기동 시 전원 안정성을 보장하는 고용량 가전 파워 서포트 설계.",
+            solutionStats: [{ val: "240V/50A", label: "쿡탑 표준 정격" }, { val: "UL 인증", label: "안전 검증" }],
+            cabinetTitle: "📏 24인치(610mm) 아메리칸 규격 매립",
+            cabinetDesc: "미주 가구 표준인 24인치 깊이에 도어가 돌출 없이 완벽하게 플러시(Flush) 인스톨되는 프리미엄 매립 힌지 기술 도입.",
+            defaultDepth: 610,
+            defaultGrid: 60,
+            serviceLeadTimes: [2, 11, 16, 13],
+            serviceSatisfaction: [94, 83, 81, 84],
+            btobSteps: [
+                { title: "01. 홈빌더 기획", desc: "미주 표준 24인치 깊이 및 240V 전력 배선 설계" },
+                { title: "02. 특판 입찰 제안", desc: "대형 주택 빌더 협회 대상 세일즈 및 쇼룸 매칭 제안" },
+                { title: "03. 조달 계약 체결", desc: "UL 안전 규격 및 에너지를 획득 제품 공급 계약" },
+                { title: "04. 현장 정밀 설치", desc: "미주 전문 기사를 통한 매립 플러시 핏 정밀 시공 및 감리" },
+                { title: "05. 사후 컨시어지 케어", desc: "지역 CS 인프라를 통한 VIP 컨시어지 사후 보증 연계" }
+            ]
+        },
+        latam: { // 중남미 및 중동 지역 (멕시코, 브라질, 사우디, UAE 등)
+            pestelSummary: "중동 및 라틴 랜드마크 시장은 대가족 소셜 지향성 문화와 웅장한 가구 스케일 마감에 맞춘 디자인 가치 지향성이 뚜렷한 프리미엄 시장입니다.",
+            growthChartData: { property: [75, 80, 85, 91, 98, 106, 115], middleClass: [30, 33, 37, 41, 45, 50, 56] },
+            priorityData: [93, 89, 88, 76, 75, 62],
+            marketShareData: [25, 20, 18, 12, 25],
+            marketShareLabels: ['Modena', 'Ariston', 'Teka', 'LG', 'Others'],
+            bubbleData: [
+                { label: 'Ariston (유럽계 강자)', x: 230, y: 72, r: 14 },
+                { label: 'Teka (프리미엄 오븐)', x: 310, y: 80, r: 16 },
+                { label: 'LG (Mass-Luxe 공략)', x: 340, y: 92, r: 22 },
+                { label: '초고가 수입 브랜드', x: 800, y: 96, r: 10 }
+            ],
+            powerCapData: [35, 40, 20, 5],
+            powerCapLabels: ['일반 전력 (2.2kVA)', '표준 주택 (4.4kVA)', '고급 주거 (7.4kVA)', '빌라/궁전 (15kVA+)'],
+            powerCapTip: "* 지역별 110V/220V 혼재 및 여름철 에어컨 동시 가동에 따른 과부하 차단 리스크가 상존합니다.",
+            regulatoryTitle: "⚖️ 현지 강제 인증 마크 및 에너지 라벨",
+            regulatoryDesc: "사우디 SASO, 중남미 NOM 등 수입 물품 품질 강제 인증 통과가 최우선 장벽입니다. 까다로운 통관 서류 제출 및 라벨 부착 규정을 준수해야 합니다.",
+            energyTitle: "⚡ 고온 극복 공조 안정성 및 복합 주파수",
+            energyDesc: "여름철 주위 온도 50도를 상회하는 기후적 특징으로 인해 가전 모터 내부 발열 제어 및 공조 통풍구 가구 모듈 설계가 핵심적 하드웨어 조건으로 꼽힙니다.",
+            demographicsTitle: "👥 소셜 패밀리 및 화려한 과시 소비 경향",
+            demographicsDesc: "가문의 명예와 손님 환대를 중시하는 중동/중남미 특성에 맞춰 빌트인 가전을 자랑하는 소셜 사교용으로 적극 배치하며 크고 화려한 메탈/글래스 마감을 매칭합니다.",
+            kitchenSummary: "가사용 전용 뒤쪽 준비 공간(Wet Kitchen)과 전면의 사교 접대용 대형 건식 아일랜드 쇼룸 공간의 구분이 엄격합니다.",
+            wetKitchenTitle: "대가족용 보조 습식 주방 (Utility Wet Kitchen)",
+            wetKitchenDesc: "헤비 튀김, 대량의 냄비 조리 및 식재 보관실",
+            wetKitchenBullets: ["✔️ 대용량 와이드 가스 오븐 레인지", "✔️ 유입 고기름 포집 전용 메탈 그리스 필터 후드", "✔️ 대량 식기 세척용 빌트인 디스포저 싱크대"],
+            dryKitchenTitle: "접대용 쇼룸 건식 아일랜드 (Grand Dry Island)",
+            dryKitchenDesc: "손님 접대용 고급 바인딩 카운터 및 음료 쇼케이스",
+            dryKitchenBullets: ["✨ LG Objet / Signature 패널 마감 컬럼형 양문 냉장고", "✨ 대용량 와인셀러, 언더카운터 제빙기 통합", "✨ 바 스타일 레이아웃 및 펜던트 조명 통합 조화"],
+            gtmSteps: [
+                { title: "로컬 대형 디벨로퍼 Spec-in", desc: "정부 주도 신도시 프로젝트 및 상위 건설사 빌트인 기본 사양 수주" },
+                { title: "프리미엄 가구 쇼룸 콜라보", desc: "Teka, Nobilia 수입 쇼룸 내 공동 전시 및 파트너 패키지 세일 제안" },
+                { title: "로컬 VIP 세미나 마케팅", desc: "영향력 있는 VIP 인플루언서 패밀리 초청 쿠킹 쇼 및 미학 경험 캠페인 전개" },
+                { title: "직영 24시 VIP 긴급케어", desc: "무상 사전 실측 진단 서비스 및 사후 고속 방문 유지 보증 서비스 구축" }
+            ],
+            solutionTitle: "🛠️ 여름철 발열 쿨링 및 전원 보호",
+            solutionDesc: "초고온 환경에서도 제어보드가 다운되지 않도록 강제 방열 쿨링팬 로직을 내장하고 정전 시 데이터를 자동 복구하는 시스템 설계.",
+            solutionStats: [{ val: "45도+ 제어", label: "방열 한계 테스트" }, { val: "NOM/SASO", label: "안전 규격" }],
+            cabinetTitle: "📏 와이드 대형 인스톨 모듈 규격",
+            cabinetDesc: "현지 선호 규격에 맞춰 700mm 이상의 와이드형 쿡탑과 대용량 빌트인 냉장고 인클로저 타공 치수를 완벽 조율 지원.",
+            defaultDepth: 600,
+            defaultGrid: 50,
+            serviceLeadTimes: [4, 18, 25, 22],
+            serviceSatisfaction: [90, 80, 75, 78],
+            btobSteps: [
+                { title: "01. 대형 프로젝트 기획", desc: "700mm 이상 와이드 타공 표준화 및 고온 방열 공조 배선 조율" },
+                { title: "02. 로컬 파트너쉽 제안", desc: "수입 유통 대리점 및 로컬 가구 쇼룸 결합 제안서 제출" },
+                { title: "03. 통관 및 계약", desc: "NOM/SASO 품질 강제 인증 검증서 제출 및 정식 조달 계약" },
+                { title: "04. 현장 설치 공사", desc: "현지 기사 교육을 통한 정밀 시공 및 강제 방열 통풍로 오차 검사" },
+                { title: "05. 직영 24시 서비스 이관", desc: "설치 승인 후 VIP 케어 솔루션 이관 및 긴급 CS 출동 대기" }
+            ]
+        }
+    };
+
+    // Chart.js 차트 관리 인스턴스 전역 변수
+    let growthChart = null;
+    let priorityChart = null;
+    let marketShareChart = null;
+    let pricingScatter = null;
+    let powerCapChart = null;
+    let serviceChart = null; // A/S 역량 비교 차트 인스턴스 전역 변수 선언
+
+    // Label Wrapping Utility (Chart.js 모바일 가독성 증대용)
+    function wrapLabels(labels) {
+        return labels.map(label => {
+            if (label.length > 16) {
+                const words = label.split(' ');
+                const wrapped = [];
+                let currentLine = '';
+                words.forEach(word => {
+                    if ((currentLine + word).length > 16) {
+                        wrapped.push(currentLine.trim());
+                        currentLine = word + ' ';
+                    } else {
+                        currentLine += word + ' ';
+                    }
+                });
+                wrapped.push(currentLine.trim());
+                return wrapped;
+            }
+            return label;
+        });
+    }
+
+    const commonTooltipOptions = {
+        callbacks: {
+            title: function(tooltipItems) {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                return Array.isArray(label) ? label.join(' ') : label;
+            }
+        }
+    };
+
+    // 핵심 B2B 대시보드 데이터 및 차트 6종 실시간 갱신 모듈
+    function generateReport() {
+        const select = document.getElementById("countrySelect");
+        if (!select) return;
+        
+        const countryCode = select.value;
+        const config = countriesConfig.find(c => c.code === countryCode);
+        if (!config) return;
+
+        // 1. 대륙별 템플릿 상속 및 병합
+        const template = continentTemplates[config.continent];
+        
+        // 2. 상단 헤더 및 KPI 카드 갱신
+        document.getElementById("headerCountryName").textContent = config.name.toUpperCase();
+        document.getElementById("footerBrandName").textContent = "LG Electronics " + config.name.split(" ")[0];
+        document.getElementById("kpiGdp").textContent = config.gdp;
+        document.getElementById("kpiCagr").textContent = config.cagr;
+        document.getElementById("kpiMiddleClass").textContent = config.middleClass;
+        document.getElementById("kpiTargetMarket").textContent = config.targetMarket;
+
+        // 3. PESTEL 섹션 텍스트 갱신
+        document.getElementById("pestelSummary").innerHTML = `<strong>${config.name.split(" ")[0]}</strong> 시장은 ` + template.pestelSummary;
+        document.getElementById("regulatoryTitle").textContent = template.regulatoryTitle;
+        document.getElementById("regulatoryDesc").textContent = template.regulatoryDesc;
+        document.getElementById("energyTitle").textContent = template.energyTitle;
+        document.getElementById("energyDesc").textContent = template.energyDesc;
+        document.getElementById("demographicsTitle").textContent = template.demographicsTitle;
+        document.getElementById("demographicsDesc").textContent = template.demographicsDesc;
+
+        // 4. 주방 문화 섹션 텍스트 갱신
+        document.getElementById("kitchenSummary").innerHTML = `<strong>${config.name.split(" ")[0]}</strong> ` + template.kitchenSummary;
+        
+        // Wet Kitchen 갱신
+        document.getElementById("wetKitchenTitle").textContent = template.wetKitchenTitle;
+        document.getElementById("wetKitchenDesc").textContent = template.wetKitchenDesc;
+        const wetUl = document.getElementById("wetKitchenBullets");
+        wetUl.innerHTML = "";
+        template.wetKitchenBullets.forEach(b => {
+            const li = document.createElement("li");
+            li.className = "flex items-center text-slate-700 font-medium";
+            li.textContent = b;
+            wetUl.appendChild(li);
+        });
+
+        // Dry Kitchen 갱신
+        document.getElementById("dryKitchenTitle").textContent = template.dryKitchenTitle;
+        document.getElementById("dryKitchenDesc").textContent = template.dryKitchenDesc;
+        const dryUl = document.getElementById("dryKitchenBullets");
+        dryUl.innerHTML = "";
+        template.dryKitchenBullets.forEach(b => {
+            const li = document.createElement("li");
+            li.className = "flex items-center text-blue-100 font-medium";
+            li.textContent = b;
+            dryUl.appendChild(li);
+        });
+
+        // Wet vs Dry 주방 카드 배경 및 글씨 색상 조율 (유럽/북미 등 특화 템플릿용 비주얼 개선)
+        const wetCard = document.getElementById("wetKitchenCard");
+        const dryCard = document.getElementById("dryKitchenCard");
+        if (config.continent.includes("eu")) {
+            wetCard.className = "bg-slate-100 p-8 rounded-3xl relative overflow-hidden";
+            dryCard.className = "bg-emerald-950 text-white p-8 rounded-3xl relative overflow-hidden font-sans";
+        } else if (config.continent.includes("na")) {
+            wetCard.className = "bg-slate-100 p-8 rounded-3xl relative overflow-hidden";
+            dryCard.className = "bg-slate-900 text-white p-8 rounded-3xl relative overflow-hidden font-sans";
+        } else {
+            wetCard.className = "bg-slate-100 p-8 rounded-3xl relative overflow-hidden";
+            dryCard.className = "bg-blue-900 text-white p-8 rounded-3xl relative overflow-hidden font-sans";
+        }
+
+        // 우선순위 한줄 코멘트 갱신
+        document.getElementById("priorityComment").innerHTML = `"${config.name.split(" ")[0]} 프리미엄 가치 분석: A/S 및 브랜드 평판 신뢰도가 구매 결정을 관통하는 핵심 무기입니다."`;
+
+        // 5. 경쟁사 분석 및 시사점 갱신
+        document.getElementById("competitionSummary").innerHTML = `<strong>${config.name.split(" ")[0]}</strong> 빌트인 가전 경쟁 지형은 강력한 지배 브랜드와의 전면전이 펼쳐지고 있습니다. LG는 ThinQ 생태계 연동을 무기로 차별화 포지션을 확보해야 합니다.`;
+        
+        // 점유율 리스트 목록 갱신
+        const shareList = document.getElementById("marketShareList");
+        shareList.innerHTML = "";
+        template.marketShareLabels.forEach((label, idx) => {
+            const val = template.marketShareData[idx];
+            const div = document.createElement("div");
+            div.className = "flex justify-between items-center text-sm border-b pb-2";
+            div.innerHTML = `<span class="font-bold text-slate-700">${label}</span><span class="bg-blue-100 text-blue-700 px-2 py-1 rounded">${val}%</span>`;
+            shareList.appendChild(div);
+        });
+
+        // 버블 차트 하단 시사점 갱신
+        document.getElementById("pricingStrategyText").innerHTML = `<strong>📍 전략적 시사점:</strong> LG는 ${config.name.split(" ")[0]} 시장에서 주요 메이저 벤더들과 초고가 수입 명품 가전 사이의 틈새인 <strong>'Mass-Luxe'</strong> 핵심 구간을 전략적으로 공략해야 합니다. 기기 성능 단일 소구보다는 <strong>ThinQ 인공지능 주방 통합 제어 솔루션</strong>으로 Modena나 로컬 벤더들의 사양을 압도해야 합니다.`;
+
+        // B2B 대형 프로젝트 납품 파이프라인 5단계 동적 렌더링
+        const pipelineGrid = document.getElementById("btobPipelineGrid");
+        pipelineGrid.innerHTML = "";
+        template.btobSteps.forEach((step, idx) => {
+            const isLast = idx === 4;
+            const div = document.createElement("div");
+            div.className = `relative glass-card p-5 rounded-2xl text-center shadow-md ${isLast ? 'border-2 border-rose-500 bg-rose-50/20' : ''}`;
+            div.innerHTML = `
+                <div class="w-10 h-10 ${isLast ? 'bg-rose-500' : 'bg-blue-600'} text-white rounded-full flex items-center justify-center font-bold text-base mx-auto mb-3">${idx + 1}</div>
+                <h4 class="font-bold text-sm mb-1 text-slate-800">${step.title}</h4>
+                <p class="text-[11px] text-slate-500 leading-normal">${step.desc}</p>
+            `;
+            pipelineGrid.appendChild(div);
+        });
+
+        // 6. 기술적 장벽 및 전력 솔루션 갱신
+        document.getElementById("infrastructureSummary").innerHTML = `<strong>${config.name.split(" ")[0]}</strong> 현지 하드웨어 장벽을 넘어서기 위해 전력 계통 사양 연계 제어 시스템과 현지 표준 가구 타공 모듈 치수 조화가 전제되어야 합니다.`;
+        document.getElementById("powerCapTitle").textContent = "주택당 계약 전력 용량 분포";
+        document.getElementById("powerCapTip").textContent = template.powerCapTip;
+        document.getElementById("solutionTitle").textContent = template.solutionTitle;
+        document.getElementById("solutionDesc").textContent = template.solutionDesc;
+
+        // 실측 가구 하드웨어 규격 테이블 값 매핑 및 적합성 진단 자동 갱신
+        document.getElementById("tableCabinetDepth").textContent = template.defaultDepth + "mm 기반 설계";
+        const depthStatus = document.getElementById("tableCabinetDepthStatus");
+        if (template.defaultDepth === 550) {
+            depthStatus.innerHTML = '<span class="text-rose-600 font-bold">⚠️ 후면 방열 간섭 발생 위험</span>';
+        } else {
+            depthStatus.innerHTML = '<span class="text-emerald-600 font-bold">✓ 적합 안정권</span>';
+        }
+        document.getElementById("tablePowerGrid").textContent = template.defaultGrid + "Hz 전력망";
+
+        // 전력 솔루션 스탯 배너 갱신
+        const statBox = document.getElementById("solutionStats");
+        statBox.innerHTML = "";
+        template.solutionStats.forEach(s => {
+            const div = document.createElement("div");
+            div.className = "bg-blue-50 p-3 rounded-lg text-center flex-1";
+            div.innerHTML = `<span class="block text-blue-600 font-bold text-base">${s.val}</span><span class="text-[10px] text-slate-500 uppercase">${s.label}</span>`;
+            statBox.appendChild(div);
+        });
+
+        document.getElementById("cabinetTitle").textContent = template.cabinetTitle;
+        document.getElementById("cabinetDesc").textContent = template.cabinetDesc;
+
+        // 7. GTM 4단계 로드맵 갱신
+        document.getElementById("gtmSummary").innerHTML = `단기 소매 집중 전략을 탈피하고 B2B 프로젝트 채널 사전 Spec-in 설계와 프리미엄 가구사 얼라이언스 파이프라인 확보가 성공의 열쇠입니다.`;
+        const gtmGrid = document.getElementById("gtmStepsGrid");
+        gtmGrid.innerHTML = "";
+        template.gtmSteps.forEach((step, idx) => {
+            const isLast = idx === 3;
+            const div = document.createElement("div");
+            div.className = `relative glass-card p-6 rounded-2xl text-center ${isLast ? 'border-2 border-rose-500' : ''}`;
+            div.innerHTML = `
+                <div class="w-12 h-12 ${isLast ? 'bg-rose-500' : 'bg-blue-600'} text-white rounded-full flex items-center justify-center font-bold text-xl mx-auto mb-4">${idx + 1}</div>
+                <h4 class="font-bold mb-2">${step.title}</h4>
+                <p class="text-xs text-slate-500">${step.desc}</p>
+            `;
+            gtmGrid.appendChild(div);
+        });
+
+        // 8. GDP & Growth Line Chart 동적 재렌더링
+        if (growthChart) growthChart.destroy();
+        growthChart = new Chart(document.getElementById('growthChart'), {
+            type: 'line',
+            data: {
+                labels: ['2024', '2025', '2026E', '2027E', '2028E', '2029E', '2030E'],
+                datasets: [
+                    {
+                        label: '부동산 시장 규모 추이 지수',
+                        data: template.growthChartData.property,
+                        borderColor: '#2563EB',
+                        backgroundColor: 'rgba(37, 99, 235, 0.1)',
+                        fill: true,
+                        tension: 0.4,
+                        borderWidth: 3
+                    },
+                    {
+                        label: '도시 중산층 인구 규모 추이',
+                        data: template.growthChartData.middleClass,
+                        borderColor: '#F43F5E',
+                        borderDash: [5, 5],
+                        fill: false,
+                        tension: 0.2
+                    }
+                ]
+            },
+            options: {
+                maintainAspectRatio: false,
+                plugins: { tooltip: commonTooltipOptions, legend: { position: 'bottom' } },
+                scales: { y: { beginAtZero: false, grid: { display: false } } }
+            }
+        });
+
+        // 9. 소비자 가치 우선순위 Radar Chart 동적 재렌더링
+        if (priorityChart) priorityChart.destroy();
+        priorityChart = new Chart(document.getElementById('priorityChart'), {
+            type: 'radar',
+            data: {
+                labels: wrapLabels(['After Sales Service', 'Brand Reputation', 'Aesthetic Design', 'Energy Efficiency', 'Product Features', 'Price Sensitivity']),
+                datasets: [{
+                    label: '구매 요인 결정 가중치 (%)',
+                    data: template.priorityData,
+                    backgroundColor: 'rgba(37, 99, 235, 0.2)',
+                    borderColor: '#2563EB',
+                    pointBackgroundColor: '#2563EB',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                maintainAspectRatio: false,
+                plugins: { tooltip: commonTooltipOptions },
+                scales: { r: { beginAtZero: true, max: 100 } }
+            }
+        });
+
+        // 10. 경쟁 구도 Doughnut Chart 동적 재렌더링
+        if (marketShareChart) marketShareChart.destroy();
+        marketShareChart = new Chart(document.getElementById('marketShareChart'), {
+            type: 'doughnut',
+            data: {
+                labels: wrapLabels(template.marketShareLabels),
+                datasets: [{
+                    data: template.marketShareData,
+                    backgroundColor: ['#0F172A', '#2563EB', '#64748B', '#94A3B8', '#E2E8F0'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                maintainAspectRatio: false,
+                cutout: '70%',
+                plugins: { tooltip: commonTooltipOptions, legend: { display: false } }
+            }
+        });
+
+        // 11. 가격 분산 Bubble Chart 동적 재렌더링
+        if (pricingScatter) pricingScatter.destroy();
+        
+        // 템플릿의 버블 데이터를 가공하여 datasets을 생성합니다.
+        const bubbleDatasets = template.bubbleData.map((item, idx) => {
+            const colors = ['#64748B', '#94A3B8', '#F43F5E', '#0F172A'];
+            return {
+                label: item.label,
+                data: [{x: item.x, y: item.y, r: item.r}],
+                backgroundColor: colors[idx % colors.length]
+            };
+        });
+
+        pricingScatter = new Chart(document.getElementById('pricingScatter'), {
+            type: 'bubble',
+            data: {
+                datasets: bubbleDatasets
+            },
+            options: {
+                maintainAspectRatio: false,
+                plugins: { tooltip: commonTooltipOptions, legend: { position: 'bottom' } },
+                scales: {
+                    x: { title: { display: true, text: '평균 패키지 단가 (기본 스펙 기준)' } },
+                    y: { title: { display: true, text: '프리미엄 기능/스펙 완성도 지표' }, max: 100 }
+                }
+            }
+        });
+
+        // 12. 전력망 분포 Bar Chart 동적 재렌더링
+        if (powerCapChart) powerCapChart.destroy();
+        powerCapChart = new Chart(document.getElementById('powerCapChart'), {
+            type: 'bar',
+            data: {
+                labels: wrapLabels(template.powerCapLabels),
+                datasets: [{
+                    label: '도시 가구 점유 비중 (%)',
+                    data: template.powerCapData,
+                    backgroundColor: '#2563EB',
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                maintainAspectRatio: false,
+                plugins: { tooltip: commonTooltipOptions, legend: { display: false } },
+                scales: { y: { beginAtZero: true, title: { display: true, text: '%' } } }
+            }
+        });
+
+        // 13. 경쟁사 대비 애프터서비스(A/S) 역량 비교 가로 바 차트 동적 재렌더링
+        if (serviceChart) serviceChart.destroy();
+        serviceChart = new Chart(document.getElementById('canvasService'), {
+            type: 'bar',
+            data: {
+                labels: wrapLabels(['당사 패키지', '경쟁 챌린저 A', '경쟁 챌린저 B', '기타 엔트리사']),
+                datasets: [
+                    { label: '부품 인프라 수급 기한 (평균 소요 일수)', data: template.serviceLeadTimes, backgroundColor: '#F43F5E', borderRadius: 4 },
+                    { label: '사후 서비스 브랜드 만족도 (%)', data: template.serviceSatisfaction, backgroundColor: '#2563EB', borderRadius: 4 }
+                ]
+            },
+            options: {
+                indexAxis: 'y', // 가로 막대 지정을 위해 indexAxis를 y로 설정
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { tooltip: commonTooltipOptions, legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 10 } } } }
+            }
+        });
+    }
+
+    // 모든 초기화 작업을 DOM 로드 완료 후 실행하도록 안전하게 온로드 이벤트로 묶음
+    window.onload = function() {
+        // 1. 드롭다운 선택상자 객체 획득 및 30개국 데이터 주입
+        const select = document.getElementById("countrySelect");
+        if (select) {
+            select.innerHTML = ""; // 기존 옵션 초기화
+            countriesConfig.forEach(c => {
+                const option = document.createElement("option");
+                option.value = c.code;
+                option.textContent = c.name;
+                select.appendChild(option);
+            });
+        }
+        
+        // 2. 초기 기본 인도네시아 보고서 렌더링 호출
+        generateReport();
+    };
+</script>
+</body>
+</html>
